@@ -1,5 +1,5 @@
 import com.example.blogreadervrid.BlogApiService
-import com.example.blogreadervrid.BlogPostEntity
+import com.example.blogreadervrid.room.BlogPostEntity
 import com.example.blogreadervrid.room.BlogPostDao
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -17,6 +17,12 @@ class BlogRepository(private val api: BlogApiService, private val dao: BlogPostD
                 e.printStackTrace()
                 return@withContext dao.getAllPosts()
             }
+        }
+    }
+
+    suspend fun getBlogsFromRoom(): List<BlogPostEntity> {
+        return withContext(Dispatchers.IO) {
+            return@withContext dao.getAllPosts()
         }
     }
 }

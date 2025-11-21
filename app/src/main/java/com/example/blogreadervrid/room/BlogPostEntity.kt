@@ -1,4 +1,4 @@
-package com.example.blogreadervrid
+package com.example.blogreadervrid.room
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

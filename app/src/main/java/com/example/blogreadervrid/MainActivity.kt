@@ -37,7 +37,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun BlogListScreen(navController: NavController, repository: BlogRepository) {
     val viewModel: BlogViewModel = viewModel(factory = BlogViewModelFactory(repository))
-    BlogListScreen(viewModel) { url ->
+    HomeScreen(viewModel) { url ->
         navController.navigate("webview/${Uri.encode(url)}")
     }
 }

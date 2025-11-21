@@ -1,6 +1,5 @@
 package com.example.blogreadervrid.room
 import androidx.room.*
-import com.example.blogreadervrid.BlogPostEntity
 
 @Dao
 interface BlogPostDao {

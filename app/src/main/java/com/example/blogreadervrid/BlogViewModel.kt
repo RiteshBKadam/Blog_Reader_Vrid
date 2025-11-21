@@ -3,6 +3,7 @@ package com.example.blogreadervrid
 import BlogRepository
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.blogreadervrid.room.BlogPostEntity
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -18,6 +19,15 @@ class BlogViewModel(private val repository: BlogRepository) : ViewModel() {
 
     init {
         fetchBlogs()
+        getBlogsFromRoom(isFetching)
+    }
+
+    private fun getBlogsFromRoom(fetching: Boolean) {
+        if(fetching==false){
+            viewModelScope.launch {
+                _blogs.value=repository.getBlogsFromRoom()
+            }
+        }
     }
 
     fun fetchBlogs() {
